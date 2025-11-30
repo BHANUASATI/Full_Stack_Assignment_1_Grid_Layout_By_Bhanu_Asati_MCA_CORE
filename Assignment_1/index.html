@@ -15,6 +15,7 @@
 
         body {
             font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f5f5f5;
         }
 
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -29,6 +30,8 @@
             position: sticky;
             top: 0;
             z-index: 1000;
+            border-bottom: 5px solid #e74c3c;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
 
         .logo {
@@ -38,6 +41,7 @@
             font-weight: 700;
             font-size: 20px;
             letter-spacing: 1px;
+            border-right: 3px solid #ff6b6b;
         }
 
         nav {
@@ -52,11 +56,15 @@
             text-decoration: none;
             font-size: 15px;
             font-weight: 500;
-            transition: opacity 0.3s;
+            transition: all 0.3s;
+            padding: 8px 16px;
+            border-radius: 5px;
+            border: 2px solid transparent;
         }
 
         nav a:hover {
-            opacity: 0.8;
+            border: 2px solid white;
+            background: rgba(255,255,255,0.1);
         }
 
         .hamburger {
@@ -82,6 +90,10 @@
             color: white;
             position: relative;
             overflow: hidden;
+            border: 6px solid #3a7bb5;
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
         }
 
         .hero::before {
@@ -96,9 +108,41 @@
             animation: float 20s linear infinite;
         }
 
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #3a7bb5, #5b9bd5, #4ecdc4, #3a7bb5);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
         @keyframes float {
             0% { transform: translate(0, 0); }
             100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-image {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .hero h1 {
@@ -108,6 +152,7 @@
             z-index: 1;
             font-weight: 700;
             letter-spacing: -0.5px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
         }
 
         .hero p {
@@ -115,6 +160,7 @@
             position: relative;
             z-index: 1;
             font-weight: 400;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         
@@ -122,12 +168,50 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             min-height: 400px;
+            border: 6px solid #000000;
+            border-radius: 20px;
+            margin: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #2c4557, #3d5568, #4a6b7f, #2c4557);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
         }
 
         .about-content {
             background: #3d5568;
             color: white;
             padding: 60px 40px;
+            border: 8px solid rgb(194, 247, 0);
+        }
+
+        .about-content-image {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 4px solid rgb(221, 255, 0);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .about-content-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px solid rgb(194, 247, 0);
         }
 
         .about-content h2 {
@@ -148,18 +232,69 @@
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
+            position: relative;
+            border: 8px solid rgb(194, 247, 0);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(59, 149, 180, 0.3), rgba(92, 201, 180, 0.3));
         }
 
        
         .bottom-sections {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 0 20px;
         }
 
         .offer-section {
             background: #f4c67a;
             padding: 60px 40px;
             text-align: center;
+            border: 6px solid #e8b563;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-section::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f4c67a);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            filter: blur(10px);
+        }
+
+        .offer-section:hover::before {
+            opacity: 0.5;
+        }
+
+        .offer-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 6px solid #3d5568;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .offer-section h2 {
@@ -172,22 +307,66 @@
         .offer-section button {
             background: #3d5568;
             color: white;
-            border: none;
+            border: 3px solid #2c3e50;
             padding: 15px 35px;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
         }
 
         .offer-section button:hover {
             background: #2c3e50;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
         }
 
         .why-choose {
             background: #5fc9b4;
             padding: 60px 40px;
             color: white;
+            border: 6px solid #4db8a3;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1, #5fc9b4, #3d9b88);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            filter: blur(10px);
+        }
+
+        .why-choose:hover::before {
+            opacity: 0.5;
+        }
+
+        .why-choose-image {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .why-choose-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .why-choose h2 {
@@ -204,6 +383,10 @@
             margin: 10px 0;
             font-size: 15px;
             font-weight: 500;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            border-left: 4px solid white;
         }
 
         .why-choose li::before {
@@ -237,6 +420,7 @@
             .logo {
                 background: transparent;
                 padding: 20px;
+                border-right: none;
             }
 
             nav {
@@ -256,6 +440,7 @@
                 box-shadow: 0 4px 6px rgba(0,0,0,0.1);
                 border-radius: 8px;
                 text-align: center;
+                border: 3px solid #e74c3c;
             }
 
             nav.active {
@@ -270,6 +455,16 @@
                 right: 20px;
             }
 
+            .hero {
+                padding: 80px 20px;
+                margin: 10px;
+            }
+
+            .hero-image {
+                width: 180px;
+                height: 180px;
+            }
+
             .hero h1 {
                 font-size: 36px;
             }
@@ -278,12 +473,16 @@
                 font-size: 18px;
             }
 
-            .hero {
-                padding: 80px 20px;
+            .about-section {
+                margin: 10px;
             }
 
             .about-content, .offer-section, .why-choose {
                 padding: 40px 25px;
+            }
+
+            .bottom-sections {
+                padding: 0 10px;
             }
         }
 
@@ -291,6 +490,15 @@
             .logo {
                 padding: 20px 25px;
                 font-size: 16px;
+            }
+
+            .hero {
+                border-width: 4px;
+            }
+
+            .hero-image {
+                width: 150px;
+                height: 150px;
             }
 
             .hero h1 {
@@ -308,6 +516,16 @@
             .offer-section h2 {
                 font-size: 26px;
             }
+
+            .offer-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .why-choose-image {
+                width: 140px;
+                height: 140px;
+            }
         }
 
         
@@ -316,6 +534,10 @@
             color: white;
             padding: 40px 20px;
             text-align: center;
+            border-top: 5px solid #ff6b6b;
+            border-radius: 20px 20px 0 0;
+            margin: 20px 20px 0 20px;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
         }
 
         .footer-content {
@@ -347,33 +569,39 @@
             height: 50px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.1);
+            border: 3px solid transparent;
         }
 
         .social-icons a:hover {
             transform: translateY(-5px);
             background: rgba(255, 255, 255, 0.2);
+            border: 3px solid white;
         }
 
         .social-icons a.youtube:hover {
             background: #FF0000;
+            border-color: #FF0000;
         }
 
         .social-icons a.linkedin:hover {
             background: #0077B5;
+            border-color: #0077B5;
         }
 
         .social-icons a.github:hover {
             background: #333;
+            border-color: #333;
         }
 
         .social-icons a.instagram:hover {
             background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-color: #f09433;
         }
 
         .footer-bottom {
             margin-top: 20px;
             padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
             font-size: 14px;
             color: rgba(255, 255, 255, 0.7);
         }
@@ -391,6 +619,10 @@
 
             .footer-content h3 {
                 font-size: 20px;
+            }
+
+            footer {
+                margin: 10px 10px 0 10px;
             }
         }
     </style>
@@ -412,12 +644,18 @@
     </header>
 
     <section class="hero" id="home">
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&h=500&fit=crop" alt="Welcome">
+        </div>
         <h1>Welcome to Our Site</h1>
         <p>Discover amazing experiences</p>
     </section>
 
     <section class="about-section" id="about">
         <div class="about-content">
+            <div class="about-content-image">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=400&fit=crop" alt="About Us">
+            </div>
             <h2>About Our Company</h2>
             <p>We are dedicated to providing exceptional service and innovative solutions to meet your needs. Our team of experts works tirelessly to ensure customer satisfaction.</p>
             <p>With years of experience in the industry, we've helped thousands of clients achieve their goals and transform their businesses.</p>
@@ -428,10 +666,16 @@
 
     <div class="bottom-sections">
         <section class="offer-section" id="services">
+            <div class="offer-image">
+                <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=400&h=400&fit=crop" alt="Special Offer">
+            </div>
             <h2>Special Offer!</h2>
             <button>Get Started Today</button>
         </section>
         <section class="why-choose" id="contact">
+            <div class="why-choose-image">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=400&fit=crop" alt="Why Choose Us">
+            </div>
             <h2>Why Choose Us?</h2>
             <ul>
                 <li>24/7 Customer Support</li>
